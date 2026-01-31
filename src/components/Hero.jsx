@@ -31,13 +31,11 @@ export default function Hero() {
                 setDisplayedTitle(fullText.slice(0, currentIndex));
                 currentIndex++;
             } else {
-                // Reset after a pause
-                setTimeout(() => {
-                    currentIndex = 0;
-                    setDisplayedTitle('');
-                }, 2000);
+                // Stop after typing is complete - text stays forever
+                clearInterval(typeTimer);
+                setShowCursor(false); // Hide cursor after done
             }
-        }, 150);
+        }, 200);
 
         return () => clearInterval(typeTimer);
     }, [t]);
