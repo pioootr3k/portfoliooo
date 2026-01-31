@@ -11,15 +11,14 @@ import CustomCursor from './components/CustomCursor';
 import ChatBot from './components/ChatBot';
 import InteractiveBackground from './components/InteractiveBackground';
 import SmoothScroll from './components/SmoothScroll';
+import TemplateViewer from './components/TemplateViewer';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
-function AppContent() {
+function MainPage() {
   return (
-    <div className="antialiased transition-colors duration-300 selection:bg-purple-500 selection:text-white overflow-x-hidden min-h-screen bg-white dark:bg-black text-slate-900 dark:text-white">
-      {/* Background Elements */}
+    <>
       <InteractiveBackground />
-
       <Navbar />
-
       <main className="relative z-10">
         <Hero />
         <TechStack />
@@ -27,20 +26,29 @@ function AppContent() {
         <Templates />
         <About />
       </main>
-
       <Footer />
       <CookieBanner />
       <ChatBot />
-    </div>
+    </>
   );
 }
 
 export default function App() {
   return (
-    <PortfolioProvider>
-      <SmoothScroll>
-        <AppContent />
-      </SmoothScroll>
-    </PortfolioProvider>
+    <Router>
+      <PortfolioProvider>
+        <SmoothScroll>
+          <div className="antialiased transition-colors duration-300 selection:bg-purple-500 selection:text-white overflow-x-hidden min-h-screen bg-white dark:bg-black text-slate-900 dark:text-white">
+
+            <Routes>
+              <Route path="/" element={<MainPage />} />
+              <Route path="/template/:id" element={<TemplateViewer />} />
+            </Routes>
+
+            <CustomCursor />
+          </div>
+        </SmoothScroll>
+      </PortfolioProvider>
+    </Router>
   );
 }
