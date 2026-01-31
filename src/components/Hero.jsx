@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react';
 export default function Hero() {
     const { t } = usePortfolio();
     const [currentLine, setCurrentLine] = useState(0);
+    const [displayedTitle, setDisplayedTitle] = useState('');
+    const [showCursor, setShowCursor] = useState(true);
 
     // Code lines for the typing animation
     const codeLines = [
@@ -18,6 +20,35 @@ export default function Hero() {
         { text: '', color: '' },
         { text: 'export default developer;', color: 'text-green-500' },
     ];
+
+    // Typewriter effect for hero_title_2
+    useEffect(() => {
+        const fullText = t('hero_title_2');
+        let currentIndex = 0;
+
+        const typeTimer = setInterval(() => {
+            if (currentIndex <= fullText.length) {
+                setDisplayedTitle(fullText.slice(0, currentIndex));
+                currentIndex++;
+            } else {
+                // Reset after a pause
+                setTimeout(() => {
+                    currentIndex = 0;
+                    setDisplayedTitle('');
+                }, 2000);
+            }
+        }, 150);
+
+        return () => clearInterval(typeTimer);
+    }, [t]);
+
+    // Cursor blink effect
+    useEffect(() => {
+        const cursorTimer = setInterval(() => {
+            setShowCursor(prev => !prev);
+        }, 500);
+        return () => clearInterval(cursorTimer);
+    }, []);
 
     useEffect(() => {
         const timer = setInterval(() => {
@@ -52,7 +83,7 @@ export default function Hero() {
                     >
                         {t('hero_title_1')} <br />
                         <span className="inline-block bg-gradient-to-r from-green-600 via-emerald-500 to-green-400 bg-clip-text text-transparent animate-gradient">
-                            {t('hero_title_2')}
+                            {displayedTitle}<span className={`${showCursor ? 'opacity-100' : 'opacity-0'} transition-opacity`}>_</span>
                         </span>
                     </motion.h1>
 
