@@ -35,7 +35,7 @@ export default function Hero() {
                 clearInterval(typeTimer);
                 setShowCursor(false); // Hide cursor after done
             }
-        }, 200);
+        }, 350);
 
         return () => clearInterval(typeTimer);
     }, [t]);
