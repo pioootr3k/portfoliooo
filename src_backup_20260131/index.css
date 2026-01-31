@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-purple-500 selection:text-white overflow-x-hidden;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
+  }
+
+  .glass-nav {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass-nav {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .stroke-text {
+    -webkit-text-stroke: 1px #a3e635;
+  }
+}
+
+/* 3D Cube Styles */
+.cube-container {
+  perspective: 1000px;
+}
+
+.cube {
+  transform-style: preserve-3d;
+  animation: spin-cube 20s linear infinite;
+}
+
+.cube div {
+  position: absolute;
+  width: 12rem;
+  height: 12rem;
+}
+
+/* Mobile Faces (6rem = 96px half width) */
+.cube-face-1 {
+  transform: translateZ(6rem);
+}
+
+.cube-face-2 {
+  transform: rotateY(180deg) translateZ(6rem);
+}
+
+.cube-face-3 {
+  transform: rotateY(90deg) translateZ(6rem);
+}
+
+.cube-face-4 {
+  transform: rotateY(-90deg) translateZ(6rem);
+}
+
+.cube-face-5 {
+  transform: rotateX(90deg) translateZ(6rem);
+}
+
+.cube-face-6 {
+  transform: rotateX(-90deg) translateZ(6rem);
+}
+
+@media (min-width: 768px) {
+  .cube div {
+    width: 16rem;
+    height: 16rem;
+  }
+
+  .cube-face-1 {
+    transform: translateZ(8rem);
+  }
+
+  .cube-face-2 {
+    transform: rotateY(180deg) translateZ(8rem);
+  }
+
+  .cube-face-3 {
+    transform: rotateY(90deg) translateZ(8rem);
+  }
+
+  .cube-face-4 {
+    transform: rotateY(-90deg) translateZ(8rem);
+  }
+
+  .cube-face-5 {
+    transform: rotateX(90deg) translateZ(8rem);
+  }
+
+  .cube-face-6 {
+    transform: rotateX(-90deg) translateZ(8rem);
+  }
+}
+
+@keyframes spin-cube {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+
+  100% {
+    transform: rotateX(360deg) rotateY(360deg);
+  }
+}
