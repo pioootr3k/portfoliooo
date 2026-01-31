@@ -25,8 +25,8 @@ export default function Navbar() {
     return (
         <nav className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[95%] md:w-auto max-w-5xl transition-all duration-300`}>
             <div className="glass-nav shadow-lg md:rounded-full rounded-2xl px-6 py-3 flex items-center justify-between md:gap-12 transition-all">
-                <a href="#" onClick={(e) => smoothScroll(e, 'home')} className="text-lg font-bold tracking-tight hover:opacity-80 transition-opacity whitespace-nowrap dark:text-white">
-                    Jan Kowalski
+                <a href="#" onClick={(e) => smoothScroll(e, 'home')} className="text-lg font-bold tracking-tight hover:opacity-80 transition-opacity whitespace-nowrap">
+                    <span className="dark:text-white text-gray-900">piootr3k</span><span className="text-green-500">.dev</span>
                 </a>
 
                 {/* Desktop Menu */}
